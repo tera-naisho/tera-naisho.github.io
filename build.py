@@ -42,6 +42,8 @@ ERAS = [
 CAT_PAGES = [("works", "MV・ジャケット", {"mv", "work"}), ("exhibit", "展覧会・ポップアップ", {"exhibit", "event"}),
              ("collab", "コラボ・グッズ", {"collab"}), ("books", "本・漫画", {"book"})]
 
+import views_page as VP  # 再生回数（data/views.json は ~/knowledge-os/raw/ado_x/fan_sites.py が毎朝書き出す）
+
 esc = html.escape
 MV = json.load(open(os.path.join(ROOT, "data", "mv.json"), encoding="utf-8"))
 T = sorted(json.load(open(os.path.join(ROOT, "data", "timeline.json"), encoding="utf-8")), key=lambda e: e["date"])
@@ -86,7 +88,7 @@ def mv_card(k):
     return (f'<div class="mvw"><a class="mv" href="{watch(m["id"])}" target="_blank" rel="noopener">'
             f'<span class="th"><img src="{thumb_url(m["id"], "mqdefault")}" alt="" loading="lazy"><i>▶</i></span>'
             f'<span class="mt">{esc(m["title"])}<small>YouTube で見る（{esc(m["ch"])}）</small>'
-            f'<small class="cr">概要欄のクレジット: {esc(m["credit"])}</small></span></a></div>')
+            f'<small class="cr">概要欄のクレジット: {esc(m["credit"])}</small>{VP.vline(m)}</span></a></div>')
 
 
 def artist_links(ax):
@@ -147,9 +149,12 @@ def timeline(events, by_year=True):
     return "\n".join(out)
 
 
-NAV = [("index.html", "お寺の入口"), ("timeline.html", "全部の年表"), ("mv.html", "MV ギャラリー"), ("works.html", "MV・ジャケット"),
+NAV = [("index.html", "お寺の入口"), ("timeline.html", "全部の年表"), ("mv.html", "MV ギャラリー"), ("views.html", "再生回数"), ("works.html", "MV・ジャケット"),
        ("exhibit.html", "展覧会・ポップアップ"), ("collab.html", "コラボ・グッズ"), ("books.html", "本・漫画"),
        ("x.html", "公式Xまとめ"), ("schedule.html", "これからの予定"), ("about.html", "このお寺について")]
+
+
+CSS += VP.CSS
 
 
 def sidebar():
@@ -159,6 +164,7 @@ def sidebar():
 <div class="box"><h2>🔔 このお寺について</h2><p class="note">イラストレーター・寺田てらさんの歩みを、あなたと一緒にこっそりたどれる<b>非公式</b>の年表サイトです。ファンがつくり、毎月のできごとごとに書き足していきます。ご本人・公式とは関係ありません。</p></div>
 <div class="box"><h2>👤 運営者について</h2><div class="prof sm"><div class="av">寺</div><p class="note">寺田てらさんの絵が大好きなファンで、グラフィックデザイナーです。「ないしょのお寺」の名前は、寺田てらさんが御朱印好きだと知って、作品を御朱印のようにひとつずつ集めていける場所にしたいと思ってつけました。<a href="{{R}}about.html#profile">運営者についてもっと読む →</a></p></div></div>
 <div class="box"><h2>🎬 MV ギャラリー</h2><p class="note">寺田てらさんの絵が動く MV を、公式動画でまとめて見られます。</p><ul><li><a href="{{R}}mv.html">MV ギャラリー（{len(MV)} 本）</a></li></ul></div>
+<div class="box"><h2>▶ 再生回数</h2><p class="note">寺田てらさんの絵が動く MV の再生回数を、毎朝記録しています。</p><ul><li><a href="{{R}}views.html">再生回数の記録</a></li></ul></div>
 <div class="box"><h2>🐦 公式Xまとめ</h2><p class="note">お仕事の告知を、寺田てらさん本人の言葉でたどれます。</p><ul><li><a href="{{R}}x.html">公式Xまとめ（{sum(1 for e in T if e.get("x"))} 件）</a></li></ul></div>
 <div class="box"><h2>🗺 時代でたどる</h2><ul>{eras}</ul></div>
 <div class="box sticky"><h2>📅 年でたどる</h2><ul>{years}</ul>
@@ -252,7 +258,7 @@ def write_upcoming():
 def gcard(m):
     return (f'<div><a href="{watch(m["id"])}" target="_blank" rel="noopener"><img src="{thumb_url(m["id"])}" alt="" loading="lazy">{esc(m["title"])}</a>'
             f'<small style="display:block;font-weight:400;color:var(--sub)">{esc(m["ch"])}</small>'
-            f'<small style="color:var(--sub);font-size:12px">{fmt(m["yt_date"])}</small>'
+            f'<small style="color:var(--sub);font-size:12px">{fmt(m["yt_date"])}</small>{VP.vline(m)}'
             + (f'<div class="xl">{artist_links(m.get("artist_x"))}</div>' if m.get("artist_x") else "") + '</div>')
 
 
@@ -359,6 +365,14 @@ def build():
          f'<section><h1>MV ギャラリー</h1><p class="lead">寺田てらさんの絵が動き出す MV を、まとめて楽しめます。どれも、アーティストの公式チャンネルの概要欄か、寺田てらさん本人の X で、寺田てらさんの絵だと確かめられた動画だけです。サムネイルを押すと YouTube で開きます。アーティストごとに、公開された順に並べました。あなたのお気に入りの MV は、どれですか？</p>'
          f'<div class="stats"><div><b>{n_mv}</b>MV</div><div><b>{len(artists)}</b>組</div><div><b>{min(m["yt_date"] for m in MV.values())[:4]}〜{max(m["yt_date"] for m in MV.values())[:4]}</b>年</div></div></section>' + sec,
          crumb=["MV ギャラリー"])
+
+    # 再生回数
+    if VP.VIEWS["yt"]:
+        vb, vn = VP.body([(m["song"], m["artist"], "mv", m) for m in MV.values()],
+                         [],
+                         "寺田てらさんの絵が、どれだけたくさんの画面に映ってきたかをたどれます。イラストを手がけた MV {n} 本の、YouTube の再生回数です。曲を生んだアーティストの皆さんにも感謝を込めて。",
+                         "各アーティストの公式チャンネルの動画 1 本ずつの回数です。", "あなたがはじめて寺田てらさんの絵に出会った MV は、どれですか？", fmt(VP.VIEWS["date"]))
+        page("views.html", "再生回数の記録", f"寺田てらさんがイラストを描いた MV {vn} 本の YouTube の再生回数を、毎朝の数字で並べました。", vb, crumb=["再生回数の記録"])
 
     # 公式 X まとめ
     xs = [e for e in T if e.get("x")][::-1]

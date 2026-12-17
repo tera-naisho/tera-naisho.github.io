@@ -209,9 +209,19 @@ body.sub main>section:first-of-type .notice{background:#0d0614;color:#e6d6f5}
 .prof{color:var(--ink)}
 /* 年表の丸を点線の真ん中にそろえる（線 4px の中心 = li の左端から -2px。丸 18px なので left は -11px） */
 .ev:before{box-sizing:border-box;width:18px;height:18px;left:-11px;top:9px}
+
+.vc{display:block;font-size:12px;font-weight:400;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.6}
+.vr{list-style:none;margin:12px 0 0;padding:0}.vr li{display:grid;grid-template-columns:2em 112px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.vr .no{font-weight:800;color:var(--sub);text-align:right}.vr img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+.vr b{display:block;line-height:1.45}.vr .tag{display:inline-block;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:0 7px}
+.vr .num{font-size:15px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}.vr .num:hover{text-decoration:underline}
+.nx{margin:0;padding-left:1.2em}
+.vf{display:flex;gap:6px;flex-wrap:wrap}.vf button{font:inherit;font-size:13.5px;padding:5px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.vf button.on{background:var(--ac2);border-color:var(--ac2);color:#fff}
+@media(max-width:600px){.vr li{grid-template-columns:1.6em 80px minmax(0,1fr);gap:8px}.vr img{width:80px}.vr .num{grid-column:3}}
 </style></head><body class="sub">
 <header class="top"><div class="in"><a class="logo" href="index.html">寺田てら <span>ないしょの</span>お寺</a><span class="badge">非公式ファンサイト</span></div></header>
-<nav class="gnav"><ul><li><a href="index.html">お寺の入口</a></li><li><a href="timeline.html">全部の年表</a></li><li><a href="mv.html">MV ギャラリー</a></li><li><a href="works.html">MV・ジャケット</a></li><li><a href="exhibit.html">展覧会・ポップアップ</a></li><li><a href="collab.html">コラボ・グッズ</a></li><li><a href="books.html" class=on>本・漫画</a></li><li><a href="x.html">公式Xまとめ</a></li><li><a href="schedule.html">これからの予定</a></li><li><a href="about.html">このお寺について</a></li></ul></nav>
+<nav class="gnav"><ul><li><a href="index.html">お寺の入口</a></li><li><a href="timeline.html">全部の年表</a></li><li><a href="mv.html">MV ギャラリー</a></li><li><a href="views.html">再生回数</a></li><li><a href="works.html">MV・ジャケット</a></li><li><a href="exhibit.html">展覧会・ポップアップ</a></li><li><a href="collab.html">コラボ・グッズ</a></li><li><a href="books.html" class=on>本・漫画</a></li><li><a href="x.html">公式Xまとめ</a></li><li><a href="schedule.html">これからの予定</a></li><li><a href="about.html">このお寺について</a></li></ul></nav>
 
 <div class="layout"><main><div class="crumb"><a href="index.html">お寺の入口</a> › 本・漫画</div><section><h1>本・漫画</h1><p class="lead">手もとで何度でも開ける寺田てらさんの本を、たどれます。漫画・作品集・ポストカードブック・参加した画集。</p></section><section><h2 class="yr" id="y2016"><a href="year/2016.html">2016年</a> <small class="ys">4 のできごと（MV 3 本 ／ 本 1 件）</small></h2><ol class="tl">
 <li class="ev big"><div class="dt">2016年10月</div><div class="bd"><span class="chip" style="--c:#2563eb">本・漫画</span><h3>漫画『メダ子さんの恋スル侵略計画』連載スタート</h3><p>『別冊少年マガジン』（講談社）で、ナユタン星人さん原案の 4 コマ＆ショート漫画を連載（2017年9月まで）。</p></div></li>
@@ -234,6 +244,7 @@ body.sub main>section:first-of-type .notice{background:#0d0614;color:#e6d6f5}
 <div class="box"><h2>🔔 このお寺について</h2><p class="note">イラストレーター・寺田てらさんの歩みを、あなたと一緒にこっそりたどれる<b>非公式</b>の年表サイトです。ファンがつくり、毎月のできごとごとに書き足していきます。ご本人・公式とは関係ありません。</p></div>
 <div class="box"><h2>👤 運営者について</h2><div class="prof sm"><div class="av">寺</div><p class="note">寺田てらさんの絵が大好きなファンで、グラフィックデザイナーです。「ないしょのお寺」の名前は、寺田てらさんが御朱印好きだと知って、作品を御朱印のようにひとつずつ集めていける場所にしたいと思ってつけました。<a href="about.html#profile">運営者についてもっと読む →</a></p></div></div>
 <div class="box"><h2>🎬 MV ギャラリー</h2><p class="note">寺田てらさんの絵が動く MV を、公式動画でまとめて見られます。</p><ul><li><a href="mv.html">MV ギャラリー（42 本）</a></li></ul></div>
+<div class="box"><h2>▶ 再生回数</h2><p class="note">寺田てらさんの絵が動く MV の再生回数を、毎朝記録しています。</p><ul><li><a href="views.html">再生回数の記録</a></li></ul></div>
 <div class="box"><h2>🐦 公式Xまとめ</h2><p class="note">お仕事の告知を、寺田てらさん本人の言葉でたどれます。</p><ul><li><a href="x.html">公式Xまとめ（43 件）</a></li></ul></div>
 <div class="box"><h2>🗺 時代でたどる</h2><ul><li><a href="era/hajimari.html">はじまりの鐘</a></li><li><a href="era/mv.html">MV の絵の時代</a></li><li><a href="era/ashura.html">阿修羅ちゃんとジャンクモール</a></li><li><a href="era/chroma.html">Chroma から SensiouS へ</a></li><li><a href="era/ima.html">いま、そしてこれから</a></li></ul></div>
 <div class="box sticky"><h2>📅 年でたどる</h2><ul><li><a href="year/2016.html">2016年</a></li><li><a href="year/2017.html">2017年</a></li><li><a href="year/2018.html">2018年</a></li><li><a href="year/2019.html">2019年</a></li><li><a href="year/2020.html">2020年</a></li><li><a href="year/2021.html">2021年</a></li><li><a href="year/2022.html">2022年</a></li><li><a href="year/2023.html">2023年</a></li><li><a href="year/2024.html">2024年</a></li><li><a href="year/2025.html">2025年</a></li><li><a href="year/2026.html">2026年</a></li></ul>
@@ -244,7 +255,7 @@ body.sub main>section:first-of-type .notice{background:#0d0614;color:#e6d6f5}
 </aside></div>
 <footer>寺田てら ないしょのお寺 は、寺田てらさんを応援するファンによる<b>非公式</b>のファンサイトです。寺田てらさんご本人・関係する企業や団体とは関係ありません。<br>
 掲載情報は公開されている報道・公式発表をもとにしています。最新・正確な情報は<a href="https://www.teradaterasworld.com/" target="_blank" rel="noopener">公式サイト</a>でご確認ください。<br>
-寺田てらさんのイラストの複製・転載はしていません。動画のサムネイルは YouTube から直接表示し、公式動画にリンクしています（権利は各権利者に帰属します）。 ／ <a href="about.html">このお寺について・プライバシー</a><br>最終更新: 2026-12-13</footer>
+寺田てらさんのイラストの複製・転載はしていません。動画のサムネイルは YouTube から直接表示し、公式動画にリンクしています（権利は各権利者に帰属します）。 ／ <a href="about.html">このお寺について・プライバシー</a><br>最終更新: 2026-12-18</footer>
 <script>document.addEventListener('click',function(ev){var b=ev.target.closest('.xbtn');if(!b||b.dataset.done)return;b.dataset.done=1;b.textContent='表示しました';
 var w=b.parentNode.querySelector('.xwrap'),d=document.createElement('div');d.className='xpost';d.innerHTML='<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true"><a href="'+b.dataset.x+'"></a></blockquote>';w.appendChild(d);
 function go(){window.twttr&&twttr.widgets?twttr.widgets.load(d):setTimeout(go,300)}if(!window.__tw){window.__tw=1;var s=document.createElement('script');s.src='https://platform.twitter.com/widgets.js';s.async=true;document.body.appendChild(s)}go()});</script><style id="fx-css">@media (prefers-reduced-motion:no-preference){.fx{opacity:0;filter:blur(3px) saturate(0)}.fx.fx-in{opacity:1;filter:none;transition:opacity 1.3s ease,filter 1.6s ease}}</style><script id="fx-js">(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;var L=[].slice.call(document.querySelectorAll("main li.ev, main a.mv, main h2.yr, main h2.sec-t, main .xpost, main p.lead, main img.pic, main a.cc, main a.bar, main a.pc, main .c"));if(!L.length)return;L.forEach(function(el){el.classList.add("fx")});function chk(){var h=window.innerHeight||document.documentElement.clientHeight;if(!h)return;var n=0;L=L.filter(function(t){if(t.getBoundingClientRect().top<h*.94){t.style.transitionDelay=Math.min(n++,6)*70+"ms";t.classList.add("fx-in");setTimeout(function(){t.style.transitionDelay=""},1600);return false}return true});if(!L.length){removeEventListener("scroll",chk);removeEventListener("resize",chk)}}addEventListener("scroll",chk,{passive:true});addEventListener("resize",chk);addEventListener("load",chk);setTimeout(chk,60);setTimeout(chk,800)})()</script></body></html>
