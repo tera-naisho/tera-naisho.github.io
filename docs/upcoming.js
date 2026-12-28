@@ -1,1 +1,1 @@
-window.TERA_UPCOMING=[{"date": "2027-01-01", "title": "ピグパーティ×寺田てら コラボ第 4 弾（牛草ハトリ・たぬたぬ）終了 23:59", "kind": "tieup"}];
+window.TERA_UPCOMING=[{"date": "2027-01-01", "title": "ピグパーティ×寺田てら コラボ第 4 弾（牛草ハトリ・たぬたぬ）終了 23:59", "kind": "tieup"}, {"date": "2027-01-23", "title": "Happyくじ『TOM and JERRY FUNNY ART!』6 発売（コラボアート担当）", "kind": "release"}];
